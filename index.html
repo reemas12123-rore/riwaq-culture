@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة رواق الثقافة والتراث | المتوسطة الخامسة عشر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1F5B4C;     /* أخضر تراثي */
+            --secondary: #C59B5F;   /* ذهبي رملي */
+            --bg: #F9F7F2;          /* خلفية كريمية هادئة */
+            --card-bg: #FFFFFF;
+            --text: #2C3531;
+            --muted: #64706C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, var(--primary), #143D33);
+            color: white;
+            text-align: center;
+            padding: 3.5rem 1.5rem 3rem;
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 0.7rem;
+        }
+
+        header p {
+            max-width: 650px;
+            margin: 0 auto 1.2rem;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.35rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        /* القائمة */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 0.9rem 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* المحتوى */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 2.5rem 1.2rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* البطاقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card.gold {
+            border-top-color: var(--secondary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #EEF4F2;
+            color: var(--primary);
+            padding: 0.2rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        /* الإحصائيات */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.4rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .stat-box h2 {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        /* نموذج إضافة ملخص */
+        .form-box {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            color: var(--primary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1.5px solid #DDD;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #143D33;
+        }
+
+        /* الاختبار التفاعلي */
+        .quiz-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border-right: 6px solid var(--secondary);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.7rem;
+            margin: 1.2rem 0;
+        }
+
+        .quiz-btn {
+            background: #F4F6F5;
+            color: var(--text);
+            text-align: right;
+            border: 1.5px solid #E0E5E3;
+        }
+
+        .quiz-btn:hover {
+            background: #E8F0ED;
+            color: var(--primary);
+        }
+
+        .quiz-btn.correct {
+            background: #D4EDDA;
+            border-color: #28A745;
+            color: #155724;
+        }
+
+        .quiz-btn.wrong {
+            background: #F8D7DA;
+            border-color: #DC3545;
+            color: #721C24;
+        }
+
+        /* التذييل */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">مبادرة ثقافية مجتمعية • جائزة الأميرة صيتة</span>
+        <h1>رواق الثقافة والتراث</h1>
+        <p>منصة تفاعلية تربط المدرسة بالمجتمع لتعزيز ثقافة القراءة وتبادل المعرفة والتعريف بالتراث والأزياء السعودية الأصيلة.</p>
+    </header>
+
+    <nav>
+        <a href="#about">عن المبادرة</a>
+        <a href="#heritage">تراثنا وأزياؤنا</a>
+        <a href="#books">بنك القراءة</a>
+        <a href="#quiz">المسابقة الثقافية</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- عن المبادرة -->
+        <section id="about">
+            <div class="stats">
+                <div class="stat-box">
+                    <h2 id="bookCount">3</h2>
+                    <p>ملخصات كتب مضافة</p>
+                </div>
+                <div class="stat-box">
+                    <h2>3</h2>
+                    <p>معالم وأزياء تراثية</p>
+                </div>
+                <div class="stat-box">
+                    <h2>4</h2>
+                    <p>أسئلة ثقافية تفاعلية</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🎯 رؤية وأهداف المبادرة</h2>
+            <p class="section-desc">مبادرة طلابية مفتوحة تهدف لنشر الوعي الثقافي بين الطالبات وأفراد المجتمع في جدة وخارجها عبر محتوى مبسّط وتفاعلي.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>نشر ثقافة القراءة</h3>
+                    <p>تشجيع الطالبات وأفراد المجتمع على قراءة الكتب ومشاركة ملخصاتها لتعم الفائدة للجميع.</p>
+                </div>
+                <div class="card gold">
+                    <h3>الاعتزاز بالهوية السعودية</h3>
+                    <p>تسليط الضوء على الأزياء التقليدية والمعالم التاريخية في المملكة وخاصة مدينة جدة التاريخية.</p>
+                </div>
+                <div class="card">
+                    <h3>التعلم التفاعلي الممتع</h3>
+                    <p>تقديم مسابقات ثقافية قصيرة تعزز المعلومات العامة لدى الأطفال واليافعين بطريقة محفزة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- التراث والأزياء -->
+        <section id="heritage">
+            <h2 class="section-title">🏛️ نافذة التراث والأزياء السعودية</h2>
+            <p class="section-desc">تعرفي على نماذج من الأزياء التقليدية والمعالم الثقافية في المملكة العربية السعودية.</p>
+            <div class="grid">
+                <div class="card gold">
+                    <span class="tag">المنطقة الغربية • جدة</span>
+                    <h3>الثوب المَبخَر والرواشين</h3>
+                    <p>تشتهر جدة التاريخية (البلد) بالرواشين الخشبية المنقوشة، وأزيائها النسائية التقليدية المحتشمة والمطرزة بألوان هادئة تعكس ذوقاً أصيلاً.</p>
+                </div>
+                <div class="card gold">
+                    <span class="tag">المنطقة الوسطى • نجد</span>
+                    <h3>ثوب النشل والدرعية</h3>
+                    <p>يُعد ثوب النشل من أشهر الأزياء التراثية الفاخرة والمطرزة بخيوط ذهبية، ويرتبط بتاريخ المنطقة العريق في حي الطريف بالدرعية.</p>
+                </div>
+                <div class="card gold">
+                    <span class="tag">إرث حضاري</span>
+                    <h3>مدائن صالح (الحِجر)</h3>
+                    <p>أول موقع سعودي يُدرج في قائمة التراث العالمي لليونسكو، ويبرز براعة النحت والهندسة المعمارية القديمة في الجزيرة العربية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بنك القراءة -->
+        <section id="books">
+            <h2 class="section-title">📚 بنك القراءة وتبادل الملخصات</h2>
+            <p class="section-desc">شاركي ملخص كتاب قرأتهِ لتستفيد منه زميلاتكِ في المدرسة وكل من يزور المنصة.</p>
+
+            <div class="grid" id="booksList"></div>
+
+            <div class="form-box">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">➕ أضيفي ملخص كتاب جديد</h3>
+                <form id="bookForm">
+                    <div class="form-group">
+                        <label>عنوان الكتاب</label>
+                        <input type="text" id="bookTitle" placeholder="مثال: رسائل روح" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم القارئة / المشارك</label>
+                        <input type="text" id="bookAuthor" placeholder="مثال: ريماس" required>
+                    </div>
+                    <div class="form-group">
+                        <label>التصنيف</label>
+                        <select id="bookCategory">
+                            <option value="تطوير الذات">تطوير الذات</option>
+                            <option value="رواية وأدب">رواية وأدب</option>
+                            <option value="تاريخ وتراث">تاريخ وتراث</option>
+                            <option value="علوم ومعرفة">علوم ومعرفة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ملخص قصير أو فائدة أعجبتكِ</label>
+                        <textarea id="bookSummary" rows="3" placeholder="اكتبي أهم فكرة استفدتيها من الكتاب..." required></textarea>
+                    </div>
+                    <button type="submit">نشر الملخص في الرواق</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- المسابقة الثقافية -->
+        <section id="quiz">
+            <h2 class="section-title">🧩 اختبري معلوماتكِ الثقافية</h2>
+            <p class="section-desc">مسابقة سريعة وممتعة عن التراث والثقافة السعودية.</p>
+            <div class="quiz-box">
+                <h3 id="quizQuestion">جاري تحميل السؤال...</h3>
+                <div class="quiz-options" id="quizOptions"></div>
+                <p id="quizFeedback" style="font-weight: 700; margin-top: 0.8rem;"></p>
+                <button id="nextQuestionBtn" style="display: none; margin-top: 1rem;">السؤال التالي</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>إعداد الطالبة: ريماس علي سعيد أحمد</strong> — الصف ثاني/٣</p>
+        <p><strong>بإشراف الأستاذة:</strong> بيان الظاهري</p>
+        <p>المتوسطة الخامسة عشر للبنات • جدة، المملكة العربية السعودية</p>
+        <p style="font-size: 0.9rem; margin-top: 0.6rem;">مبادرة «رواق الثقافة والتراث» © 2026</p>
+    </footer>
+
+    <script>
+        // ===== 1. بنك القراءة (محفوظ في المتصفح) =====
+        const defaultBooks = [
+            {
+                title: "رسائل روح",
+                author: "ريماس علي",
+                category: "تطوير الذات",
+                summary: "كتاب ملهم يركز على أهمية السلام الداخلي، والامتنان للنعم، والتفكير الإيجابي في الحياة اليومية."
+            },
+            {
+                title: "دليل فتاة صالحة للجريمة",
+                author: "ريماس علي",
+                category: "رواية وأدب",
+                summary: "رواية مشوقة تنمي مهارات التحليل والاستنتاج والتفكير المنطقي لدى القارئ من خلال البحث عن الحقيقة."
+            },
+            {
+                title: "تاريخ جدة التاريخية (البلد)",
+                author: "ركن التراث",
+                category: "تاريخ وتراث",
+                summary: "رحلة معرفية في أزقة جدة القديمة وبيوتها التراثية المزينة بالرواشين ودورها في الثقافة والتجارة."
+            }
+        ];
+
+        let books = JSON.parse(localStorage.getItem('riwaq_books')) || defaultBooks;
+
+        function renderBooks() {
+            const list = document.getElementById('booksList');
+            list.innerHTML = '';
+            books.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <span class="tag">${book.category}</span>
+                    <h3>${book.title}</h3>
+                    <p style="margin-bottom: 0.6rem;">${book.summary}</p>
+                    <small style="color: var(--muted);">✍️ مشاركة: ${book.author}</small>
+                `;
+                list.appendChild(card);
+            });
+            document.getElementById('bookCount').textContent = books.length;
+        }
+
+        document.getElementById('bookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newBook = {
+                title: document.getElementById('bookTitle').value.trim(),
+                author: document.getElementById('bookAuthor').value.trim(),
+                category: document.getElementById('bookCategory').value,
+                summary: document.getElementById('bookSummary').value.trim()
+            };
+            books.unshift(newBook);
+            localStorage.setItem('riwaq_books', JSON.stringify(books));
+            renderBooks();
+            this.reset();
+            alert('تم نشر ملخصكِ بنجاح في رواق الثقافة والتراث!');
+        });
+
+        renderBooks();
+
+        // ===== 2. المسابقة الثقافية التفاعلية =====
+        const quizData = [
+            {
+                q: "ما هو أول موقع سعودي تم إدراجه في قائمة التراث العالمي لليونسكو؟",
+                options: ["مدائن صالح (الحِجر)", "حي الطريف بالدرعية", "جدة التاريخية", "قرية ثاج الأثرية"],
+                answer: 0
+            },
+            {
+                q: "بماذا تشتهر المباني القديمة في جدة التاريخية (البلد)؟",
+                options: ["القباب الذهبية", "الرواشين الخشبية المنقوشة", "الأعمدة الرخامية", "الأسقف الزجاجية"],
+                answer: 1
+            },
+            {
+                q: "ما اسم الحي التاريخي الذي يُعد رمزاً ثقافياً وتراثياً في الدرعية؟",
+                options: ["حي البلد", "حي الطريف", "حي السفارات", "حي الشويحطية"],
+                answer: 1
+            },
+            {
+                q: "أيّ مما يلي يُعد من أشهر الأزياء التراثية في المنطقة الوسطى؟",
+                options: ["ثوب النشل", "الكيمونو", "الساري", "البونشو"],
+                answer: 0
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const qObj = quizData[currentQ];
+            document.getElementById('quizQuestion').textContent = `${currentQ + 1}. ${qObj.q}`;
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            document.getElementById('quizFeedback').textContent = '';
+            document.getElementById('nextQuestionBtn').style.display = 'none';
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(btn, idx, qObj.answer);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedBtn, idx, correctIdx) {
+            const buttons = document.querySelectorAll('.quiz-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById('quizFeedback');
+            if (idx === correctIdx) {
+                selectedBtn.classList.add('correct');
+                feedback.style.color = '#155724';
+                feedback.textContent = 'إجابة صحيحة! أحسنتِ 🎉';
+                score++;
+            } else {
+                selectedBtn.classList.add('wrong');
+                buttons[correctIdx].classList.add('correct');
+                feedback.style.color = '#721C24';
+                feedback.textContent = 'إجابة غير صحيحة، الإجابة الصحيحة محددة بالأخضر.';
+            }
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.style.display = 'inline-block';
+            if (currentQ === quizData.length - 1) {
+                nextBtn.textContent = 'عرض النتيجة النهائية';
+            } else {
+                nextBtn.textContent = 'السؤال التالي';
+            }
+        }
+
+        document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quizQuestion').textContent = `انتهت المسابقة! نتيجتكِ هي: ${score} من ${quizData.length}`;
+                document.getElementById('quizOptions').innerHTML = '';
+                document.getElementById('quizFeedback').textContent = score === quizData.length ? 'ممتازة! معلوماتكِ الثقافية رائعة 🌟' : 'محاولة جميلة! يمكنكِ المحاولة مرة أخرى.';
+                const nextBtn = document.getElementById('nextQuestionBtn');
+                nextBtn.textContent = 'إعادة المسابقة';
+                nextBtn.onclick = () => {
+                    currentQ = 0;
+                    score = 0;
+                    loadQuestion();
+                };
+            }
+        });
+
+        loadQuestion();
+    </script>
+</body>
+</html>
